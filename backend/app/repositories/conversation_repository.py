@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session, selectinload,aliased
 
 from app.models.conversation import Conversation
 from app.models.participant import Participant
-
+from app.models.message import Message
+from app.models.message_receipt import MessageReceipt
 
 class ConversationRepository:
 
@@ -161,6 +162,30 @@ class ConversationRepository:
         return db.scalar(statement)
 
     @staticmethod
+    def update_pin_status(
+            db: Session,
+            conversation_id: int,
+            user_id: int,
+            is_pinned: bool
+        ) -> Participant | None:
+
+            participant = ConversationRepository.get_participant(
+                db,
+                conversation_id,
+                user_id
+            )
+
+            if not participant:
+                return None
+
+            participant.is_pinned = is_pinned
+
+            db.commit()
+            db.refresh(participant)
+
+            return participant
+
+    @staticmethod
     def remove_participant(
         db: Session,
         participant: Participant
@@ -168,3 +193,49 @@ class ConversationRepository:
 
         db.delete(participant)
         db.commit()
+
+        @staticmethod
+        def update_pin_status(
+            db: Session,
+            conversation_id: int,
+            user_id: int,
+            is_pinned: bool
+        ) -> Participant | None:
+
+            participant = ConversationRepository.get_participant(
+                db,
+                conversation_id,
+                user_id
+            )
+
+            if not participant:
+                return None
+
+            participant.is_pinned = is_pinned
+
+            db.commit()
+            db.refresh(participant)
+
+            return participant
+
+    @staticmethod
+    def get_unread_count(
+            db: Session,
+            conversation_id: int,
+            user_id: int,
+        ) -> int:
+
+            statement = (
+                select(func.count(MessageReceipt.id))
+                .join(
+                    Message,
+                    Message.id == MessageReceipt.message_id,
+                )
+                .where(
+                    Message.conversation_id == conversation_id,
+                    MessageReceipt.user_id == user_id,
+                    MessageReceipt.read_at.is_(None),
+                )
+            )
+
+            return db.scalar(statement) or 0

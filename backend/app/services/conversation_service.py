@@ -116,14 +116,39 @@ class ConversationService:
 
     @staticmethod
     def get_user_conversations(
-        db: Session,
-        current_user_id: int
-    ):
+            db: Session,
+            current_user_id: int
+        ):
 
-        return ConversationRepository.get_user_conversations(
-            db,
-            current_user_id
-        )
+            conversations = ConversationRepository.get_user_conversations(
+                db,
+                current_user_id
+            )
+
+            for conversation in conversations:
+
+                # Get current user's participant record
+                participant = ConversationRepository.get_participant(
+                    db,
+                    conversation.id,
+                    current_user_id
+                )
+
+                # Attach current user's pin status
+                conversation.is_pinned = (
+                    participant.is_pinned if participant else False
+                )
+
+                # Attach unread message count
+                conversation.unread_count = (
+                    ConversationRepository.get_unread_count(
+                        db,
+                        conversation.id,
+                        current_user_id
+                    )
+                )
+
+            return conversations
 
     @staticmethod
     def add_member(

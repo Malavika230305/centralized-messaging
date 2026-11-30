@@ -1,0 +1,145 @@
+
+/* =================================
+   QUIVORA - APPLICATION DESIGN
+================================= */
+
+/* Chat background - Light theme */
+.chat-wallpaper {
+  position: relative;
+  isolation: isolate;
+  overflow-y: auto;
+  background-color: #f8fafc !important;
+  background-image:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(99, 102, 241, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(59, 130, 246, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(167, 139, 250, 0.05),
+      transparent 45%
+    ) !important;
+}
+
+/* Chat background - Dark theme */
+html.dark .chat-wallpaper {
+  background-color: #020617 !important;
+  background-image:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(79, 70, 229, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(37, 99, 235, 0.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(99, 102, 241, 0.06),
+      transparent 45%
+    ) !important;
+}
+
+/* Message appearance animation */
+.message-animate {
+  animation: messageAppear 0.3s ease-out both;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle floating decorative animation */
+.chat-decoration {
+  animation: floatDecoration 7s ease-in-out infinite;
+}
+
+.chat-decoration:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.chat-decoration:nth-child(3) {
+  animation-delay: -4s;
+}
+
+@keyframes floatDecoration {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Conversation hover effect */
+.conversation-hover {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.conversation-hover:hover {
+  transform: translateX(3px);
+}
+
+/* Message bubble hover */
+.message-bubble {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.message-bubble:hover {
+  transform: translateY(-1px);
+}
+
+/* Smooth theme appearance */
+.app-surface {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .chat-wallpaper {
+    background-attachment: scroll;
+  }
+
+  .message-bubble {
+    max-width: 90%;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .message-animate,
+  .chat-decoration {
+    animation: none !important;
+  }
+
+  .conversation-hover,
+  .message-bubble {
+    transition: none !important;
+  }
+}

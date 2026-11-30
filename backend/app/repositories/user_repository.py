@@ -40,19 +40,33 @@ class UserRepository:
 
     @staticmethod
     def get_all(
-        db: Session,
-        skip: int = 0,
-        limit: int = 100
-    ) -> list[User]:
+            db: Session,
+            current_user_id: int,
+            search: str | None = None,
+            skip: int = 0,
+            limit: int = 100
+        ) -> list[User]:
 
-        statement = (
-            select(User)
-            .order_by(User.id)
-            .offset(skip)
-            .limit(limit)
-        )
+            statement = select(User).where(
+                User.is_active.is_(True),
+                User.id != current_user_id
+            )
 
-        return list(db.scalars(statement).all())
+            if search and search.strip():
+                search_term = f"%{search.strip()}%"
+                statement = statement.where(
+                    User.username.ilike(search_term) |
+                    User.email.ilike(search_term)
+                )
+
+            statement = (
+                statement
+                .order_by(User.username)
+                .offset(skip)
+                .limit(limit)
+            )
+
+            return list(db.scalars(statement).all())
 
     @staticmethod
     def update(

@@ -6,6 +6,7 @@ from sqlalchemy import (
     DateTime,
     UniqueConstraint,
     Index,
+    Boolean,
     func,
 )
 from sqlalchemy.orm import (
@@ -52,6 +53,14 @@ class Participant(Base):
     joined_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
+        nullable=False
+    )
+
+    # Conversation pin status for this individual user
+    is_pinned: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        server_default="false",
         nullable=False
     )
 

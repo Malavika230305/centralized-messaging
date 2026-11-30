@@ -31,11 +31,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Centralized Messaging Application",
+    title="Quivora",
     description=(
-        "A real-time messaging backend supporting "
-        "one-to-one chat, group chat, authentication "
-        "and WebSocket communication."
+        "Quivora - Connect Instantly, Converse Freely. "
+        "A real-time messaging platform supporting "
+        "one-to-one conversations, group messaging, "
+        "authentication and WebSocket communication."
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -97,7 +98,8 @@ app.include_router(
 def root():
     return {
         "success": True,
-        "message": "Centralized Messaging API is running",
+        "message": "Quivora API is running",
+        "application": "Quivora",
         "version": "1.0.0"
     }
 

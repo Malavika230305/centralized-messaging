@@ -21,16 +21,20 @@ class UserService:
 
     @staticmethod
     def get_all_users(
-        db: Session,
-        skip: int = 0,
-        limit: int = 100
-    ):
+            db: Session,
+            current_user_id: int,
+            search: str | None = None,
+            skip: int = 0,
+            limit: int = 100
+        ):
 
-        return UserRepository.get_all(
-            db,
-            skip=skip,
-            limit=limit
-        )
+            return UserRepository.get_all(
+                db,
+                current_user_id=current_user_id,
+                search=search,
+                skip=skip,
+                limit=limit
+            )
 
     @staticmethod
     def update_profile(

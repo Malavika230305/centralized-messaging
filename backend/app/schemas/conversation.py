@@ -52,12 +52,10 @@ class ParticipantResponse(BaseSchema):
 
 
 class ConversationResponse(BaseSchema):
-
     id: int
     name: str | None = None
     is_group: bool
     created_at: datetime
-
-    participants: list[ParticipantResponse] = Field(
-        default_factory=list
-    )
+    participants: list[ParticipantResponse] = Field(default_factory=list)
+    unread_count: int = 0
+    is_pinned: bool = False

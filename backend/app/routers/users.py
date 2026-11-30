@@ -34,10 +34,19 @@ def get_my_profile(
     response_model=List[UserResponse]
 )
 def get_all_users(
+    search: str | None = None,
+    skip: int = 0,
+    limit: int = 100,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user)
 ):
-    return UserController.get_all_users(db)
+    return UserController.get_all_users(
+        db,
+        current_user.id,
+        search=search,
+        skip=skip,
+        limit=limit
+    )
 
 
 @router.get(
